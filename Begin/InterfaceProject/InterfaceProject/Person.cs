@@ -5,7 +5,7 @@ using System.Text;
 
 namespace InterfaceProject
 {
-    public class Person : IEquatable<Person>, IComparable<Person>
+    public class Person : IEquatable<Person>, IComparable<Person>, ICloneable<Person>
     {
         public string Name { get; }
         public string Address { get; }
@@ -38,6 +38,10 @@ namespace InterfaceProject
                 return -1;
             }
             else { return 0; }
+        }
+        public Person Clone()
+        {
+            return (Person)this.MemberwiseClone();
         }
     }
 }
