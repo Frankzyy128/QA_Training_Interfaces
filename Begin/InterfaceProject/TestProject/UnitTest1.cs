@@ -48,5 +48,12 @@ namespace TestProject
             Assert.Equal("Perceval", assassinations[1].Name);
             Assert.Equal("Kennedy", assassinations[2].Name);
         }
+        [Fact]
+        public void Clone_A_Spice_Girl()
+        {
+            Person baby = new Person("Baby", "Finchley", dob: new DateTime(1976, 1, 21));
+            Person babyClone = baby.Clone();
+            Assert.Equal(baby, babyClone);
+        }
     }
 }
